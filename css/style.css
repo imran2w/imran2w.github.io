@@ -148,6 +148,9 @@ body {
   overflow-x: hidden;
 }
 
+/* Avoid a single word alone on the last line */
+h1, h2, .lead, .section-header p { text-wrap: balance; }
+
 /* Utility: extra vertical padding */
 .py-6 { padding-top: 5rem !important; padding-bottom: 5rem !important; }
 
