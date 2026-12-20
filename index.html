@@ -908,7 +908,7 @@
                 </p>
             </div>
 
-            <!-- Two-column: info + form -->
+            <!-- Two-column: info + email -->
             <div class="row g-4 g-lg-5 justify-content-center mb-5">
 
                 <!-- Left: contact info -->
@@ -987,87 +987,18 @@
                     </div>
                 </div>
 
-                <!-- Right: contact form -->
+                <!-- Right: email button -->
                 <div class="col-lg-7">
-                    <form id="contactForm" class="contact-form p-4 p-md-5 rounded-4" novalidate>
-                        <div class="row g-3">
-
-                            <!-- Name -->
-                            <div class="col-sm-6">
-                                <label for="cf-name" class="form-label">Full Name <span
-                                        class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text contact-input-icon"><i
-                                            class="bi bi-person"></i></span>
-                                    <input type="text" id="cf-name" name="name" class="form-control contact-input"
-                                        placeholder="John Smith" required minlength="2" autocomplete="name" />
-                                    <div class="invalid-feedback">Please enter your name.</div>
-                                </div>
-                            </div>
-
-                            <!-- Email -->
-                            <div class="col-sm-6">
-                                <label for="cf-email" class="form-label">Email Address <span
-                                        class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text contact-input-icon"><i
-                                            class="bi bi-envelope"></i></span>
-                                    <input type="email" id="cf-email" name="email" class="form-control contact-input"
-                                        placeholder="john@example.com" required autocomplete="email" />
-                                    <div class="invalid-feedback">Please enter a valid email.</div>
-                                </div>
-                            </div>
-
-                            <!-- Subject -->
-                            <div class="col-12">
-                                <label for="cf-subject" class="form-label">Subject <span
-                                        class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text contact-input-icon"><i
-                                            class="bi bi-chat-square-text"></i></span>
-                                    <input type="text" id="cf-subject" name="subject" class="form-control contact-input"
-                                        placeholder="Which topic would you like to discuss?" required minlength="3" />
-                                    <div class="invalid-feedback">Please enter a subject.</div>
-                                </div>
-                            </div>
-
-                            <!-- Message -->
-                            <div class="col-12">
-                                <label for="cf-message" class="form-label">Message <span
-                                        class="text-danger">*</span></label>
-                                <textarea id="cf-message" name="message" class="form-control contact-input" rows="5"
-                                    placeholder="Tell me about your inquiry, idea, or just say hi!"
-                                    required minlength="20"></textarea>
-                                <div class="invalid-feedback">Please write at least 20 characters.</div>
-                                <div class="form-text text-end">
-                                    <span id="cf-char-count">0</span> / 1000
-                                </div>
-                            </div>
-
-                            <!-- Submit -->
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary btn-lg w-100" id="cf-submit">
-                                    <span class="cf-btn-text"><i class="bi bi-send-fill me-2"></i>Send Message</span>
-                                    <span class="cf-btn-loading d-none">
-                                        <span class="spinner-border spinner-border-sm me-2" role="status"
-                                            aria-hidden="true"></span>
-                                        Sending…
-                                    </span>
-                                </button>
-                            </div>
-
-                        </div><!-- /row -->
-                    </form>
-
-                    <!-- Success toast -->
-                    <div id="cf-success" class="cf-success-msg d-none mt-3 p-4 rounded-4 text-center">
-                        <i class="bi bi-check-circle-fill text-success fs-1 mb-3 d-block"></i>
-                        <h5 class="fw-semibold mb-1">Message sent!</h5>
-                        <p class="text-secondary mb-3">Thanks for reaching out. I'll get back to you within 24 hours.
-                        </p>
-                        <button class="btn btn-outline-secondary btn-sm" id="cf-reset">Send another</button>
+                    <div class="contact-cta h-100 p-4 p-md-5 rounded-4 d-flex flex-column align-items-center justify-content-center text-center">
+                        <div class="contact-icon-wrap mb-3">
+                            <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                        </div>
+                        <h5 class="fw-semibold mb-2">Send me an email</h5>
+                        <p class="text-secondary mb-4">Tell me about your inquiry, idea, or just say hi!</p>
+                        <a href="mailto:hello@imran.link" class="btn btn-primary btn-lg px-4">
+                            <i class="bi bi-send-fill me-2" aria-hidden="true"></i>Email me
+                        </a>
                     </div>
-
                 </div>
             </div><!-- /row -->
 

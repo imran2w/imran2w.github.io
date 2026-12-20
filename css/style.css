@@ -718,50 +718,10 @@ body {
 
 .contact-link { color: var(--text-strong); }
 
-/* ─── Contact form card ─────────────────────────────── */
-.contact-form {
+/* ─── Email call to action ──────────────────────────── */
+.contact-cta {
   background: var(--surface-3);
   border: 1px solid var(--surface-border);
-}
-
-/* Inputs & selects */
-.contact-input,
-.contact-input:focus {
-  background: var(--surface-2);
-  border-color: var(--surface-border);
-  color: var(--text-primary);
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.contact-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
-  background: var(--surface-2);
-}
-
-.contact-input::placeholder { color: var(--text-secondary); opacity: 0.6; }
-
-.contact-input-icon {
-  background: var(--surface-border);
-  border-color: var(--surface-border);
-  color: var(--text-secondary);
-}
-
-.contact-input.form-select option {
-  background: var(--surface-3);
-  color: var(--text-primary);
-}
-
-/* Textarea resize handle */
-.contact-input[rows] { resize: vertical; min-height: 130px; }
-
-/* Char counter */
-#cf-char-count { color: var(--text-secondary); font-size: 0.75rem; }
-
-/* Success state */
-.cf-success-msg {
-  background: rgba(var(--green-rgb), 0.08);
-  border: 1px solid rgba(var(--green-rgb), 0.25);
 }
 
 .social-link {
