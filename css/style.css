@@ -5,6 +5,7 @@
 
 /* ─── Design Tokens ─────────────────────────────────── */
 :root {
+  --nav-height:    60px;          /* rendered height of #mainNav */
   --radius-lg:     1rem;
   --radius-xl:     1.5rem;
   --transition:    0.25s ease;
@@ -351,7 +352,7 @@ body {
    HERO
 ═══════════════════════════════════════════════════════ */
 .hero-section {
-  min-height: 100svh;
+  min-height: calc(100svh - var(--nav-height)); /* navbar + hero = one screen */
   background: var(--gradient-hero);
   position: relative;
   overflow: hidden;
@@ -937,7 +938,6 @@ a.blog-post-link:hover .blog-thumb {
 ═══════════════════════════════════════════════════════ */
 @media (max-width: 767.98px) {
   .py-6 { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
-  .hero-section { min-height: 100svh; }
   .display-4 { font-size: 2rem; }
   .stat-number { font-size: 1.5rem; }
   .hero-stats .stat-item { flex: 0 0 calc(50% - 0.75rem); } /* 2 × 2 grid */
