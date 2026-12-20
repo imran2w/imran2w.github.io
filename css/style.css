@@ -26,7 +26,7 @@
   --tint-server:   rgba(34, 211, 238, 0.15);
 }
 
-/* Dark theme (default) */
+/* Dark theme */
 [data-bs-theme="dark"] {
   --bs-secondary-rgb:    139, 156, 191; /* .text-secondary */
   --eyebrow:             #818cf8;
@@ -78,7 +78,7 @@
   --fuchsia:             #e879f9;
 }
 
-/* Light theme */
+/* Light theme (default) */
 [data-bs-theme="light"] {
   --eyebrow:             #4f46e5;
   --btn-bg:              #4f46e5;

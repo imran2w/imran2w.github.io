@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en" data-bs-theme="light">
 
 <head>
     <meta charset="UTF-8" />
@@ -63,16 +63,13 @@
     </script>
 
     <!-- ─── Theme: set before CSS loads, so there is no flash ─── -->
-    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7fb" />
     <script>
         (function () {
+            // Light is the default; dark only if the visitor chose it with the toggle
             var theme = null;
             try { theme = localStorage.getItem('imran-theme'); } catch (e) { }
-            if (theme !== 'light' && theme !== 'dark') {
-                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-            }
-            document.documentElement.setAttribute('data-bs-theme', theme);
+            document.documentElement.setAttribute('data-bs-theme', theme === 'dark' ? 'dark' : 'light');
         })();
     </script>
 
@@ -111,8 +108,8 @@
 
             <!-- Theme toggle (all sizes; shown by JS) -->
             <button type="button" id="themeToggle" class="theme-toggle ms-auto ms-lg-2 me-1 me-lg-0"
-                aria-label="Switch to light mode" hidden>
-                <i class="bi bi-sun-fill" aria-hidden="true"></i>
+                aria-label="Switch to dark mode" hidden>
+                <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
             </button>
 
             <!-- Hamburger (visible below lg) -->

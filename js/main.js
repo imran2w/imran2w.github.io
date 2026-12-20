@@ -27,34 +27,20 @@
   const COLORS = { light: '#f6f7fb', dark: '#0f1117' };
   const root   = document.documentElement;
   const icon   = btn.querySelector('i');
-  const system = window.matchMedia('(prefers-color-scheme: light)');
-
-  function savedTheme() {
-    try {
-      const value = localStorage.getItem(KEY);
-      return value === 'light' || value === 'dark' ? value : null;
-    } catch (e) {
-      return null;
-    }
-  }
 
   function apply(theme) {
     root.setAttribute('data-bs-theme', theme);
     btn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
     icon.className = `bi ${theme === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`;
-    // Browser UI colour follows the active theme, not only the system setting
-    document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = COLORS[theme]; });
+    // Browser UI colour follows the active theme
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = COLORS[theme];
   }
 
   btn.addEventListener('click', () => {
     const next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(KEY, next); } catch (e) { /* storage blocked: applies to this visit only */ }
     apply(next);
-  });
-
-  // Follow system changes until the visitor makes a choice
-  system.addEventListener('change', e => {
-    if (!savedTheme()) apply(e.matches ? 'light' : 'dark');
   });
 
   apply(root.getAttribute('data-bs-theme'));
