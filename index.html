@@ -62,13 +62,27 @@
         }
     </script>
 
+    <!-- ─── Theme: set before CSS loads, so there is no flash ─── -->
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)" />
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('imran-theme'); } catch (e) { }
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
+
     <!-- Bootstrap 5.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="css/style.css?v=1.0" />
+    <link rel="stylesheet" href="css/style.css?v=1.1" />
 </head>
 
 <body>
@@ -83,7 +97,7 @@
             </a>
 
             <!-- Desktop nav (hidden below lg) -->
-            <ul class="navbar-nav d-none d-lg-flex flex-row gap-1 align-items-center">
+            <ul class="navbar-nav d-none d-lg-flex flex-row gap-1 align-items-center ms-auto">
                 <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
                 <li class="nav-item"><a class="nav-link" href="#opensource">Open Source</a></li>
@@ -94,6 +108,12 @@
                     <a class="btn btn-outline-primary btn-sm px-3" href="#contact">Get in touch</a>
                 </li>
             </ul>
+
+            <!-- Theme toggle (all sizes; shown by JS) -->
+            <button type="button" id="themeToggle" class="theme-toggle ms-auto ms-lg-2 me-1 me-lg-0"
+                aria-label="Switch to light mode" hidden>
+                <i class="bi bi-sun-fill" aria-hidden="true"></i>
+            </button>
 
             <!-- Hamburger (visible below lg) -->
             <button class="navbar-toggler border-0 d-lg-none" type="button" data-bs-toggle="offcanvas"
@@ -852,7 +872,7 @@
                             </div>
                             <div>
                                 <div class="small text-secondary mb-1">Email</div>
-                                <a href="mailto:hello@imran.link" class="text-white text-decoration-none fw-medium">
+                                <a href="mailto:hello@imran.link" class="contact-link text-decoration-none fw-medium">
                                     hello@imran.link
                                 </a>
                             </div>
@@ -864,7 +884,7 @@
                             </div>
                             <div>
                                 <div class="small text-secondary mb-1">WhatsApp</div>
-                                <a href="https://wa.me/+8801731498889" class="text-white text-decoration-none fw-medium">
+                                <a href="https://wa.me/+8801731498889" class="contact-link text-decoration-none fw-medium">
                                     +880 1731 498 889
                                 </a>
                             </div>
