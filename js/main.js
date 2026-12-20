@@ -78,16 +78,17 @@
 
   const sectionMap = new Map();
   sections.forEach(s => {
-    const matched = [...links].filter(l => l.getAttribute('href') === `#${s.id}`);
+    const matched = [...links].filter(l => l.getAttribute('href') === `#${s.dataset.nav || s.id}`);
     if (matched.length) sectionMap.set(s, matched);
   });
 
+  // A link can cover several sections (data-nav), so track which ones are visible
+  const visible = new Set();
   const observer = new IntersectionObserver(
     entries => {
-      entries.forEach(entry => {
-        const matched = sectionMap.get(entry.target);
-        if (matched) matched.forEach(l => l.classList.toggle('active', entry.isIntersecting));
-      });
+      entries.forEach(entry => visible[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+      const active = new Set([...visible].flatMap(s => sectionMap.get(s) || []));
+      links.forEach(l => l.classList.toggle('active', active.has(l)));
     },
     { rootMargin: '-50% 0px -50% 0px' }
   );
