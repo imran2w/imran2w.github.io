@@ -414,6 +414,8 @@ body {
   font-size: 1rem;
 }
 
+.card-stats { color: var(--text-primary); }
+
 .card-link-ext {
   color: var(--accent-light);
   text-decoration: none;
