@@ -476,7 +476,7 @@ body {
   line-height: 1.8;
   background: transparent;
   color: var(--text-secondary);
-  white-space: pre;
+  white-space: pre-wrap; /* long lines wrap on narrow cards */
 }
 
 .c-brace { color: var(--code-brace); }
