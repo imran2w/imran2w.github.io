@@ -227,7 +227,7 @@
     const cat     = esc(toText(post._embedded?.['wp:term']?.[0]?.[0]?.name || '') || 'Article');
 
     const imgHtml = imgSrc
-      ? `<img src="${imgSrc}" class="card-img-top blog-thumb" alt="${title}" loading="lazy" />`
+      ? `<img src="${imgSrc}" class="card-img-top blog-thumb" alt="" loading="lazy" />`
       : `<div class="blog-thumb-placeholder d-flex align-items-center justify-content-center">
            <i class="bi bi-file-text fs-1 text-secondary opacity-50"></i>
          </div>`;
@@ -235,12 +235,12 @@
     return `
       <div class="col">
         <a href="${link}" target="_blank" rel="noopener noreferrer"
-           class="text-decoration-none blog-post-link d-block h-100" aria-label="Read: ${title}">
+           class="text-decoration-none blog-post-link d-block h-100">
           <div class="card blog-card h-100">
             ${imgHtml}
             <div class="card-body d-flex flex-column">
               <span class="badge rounded-pill badge-blog mb-2 align-self-start">${cat}</span>
-              <h5 class="blog-title mb-2">${title}</h5>
+              <h3 class="blog-title mb-2">${title}</h3>
               <p class="card-text text-secondary small flex-grow-1 mb-3">${excerpt}</p>
               <div class="d-flex align-items-center justify-content-between mt-auto">
                 <span class="blog-date text-secondary">
