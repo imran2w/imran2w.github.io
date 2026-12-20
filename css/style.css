@@ -28,6 +28,11 @@
 
 /* Dark theme (default) */
 [data-bs-theme="dark"] {
+  --bs-secondary-rgb:    139, 156, 191; /* .text-secondary */
+  --eyebrow:             #818cf8;
+  --btn-bg:              #5b5eee;
+  --btn-bg-hover:        #4f46e5;
+  --badge-blog-text:     #a5b4fc;
   --indigo-rgb:          99, 102, 241;
   --cyan-rgb:            34, 211, 238;
   --ai-rgb:              244, 114, 182;
@@ -48,7 +53,7 @@
   --nav-bg:              rgba(15, 17, 23, 0.85);
   --hover-overlay:       rgba(255, 255, 255, 0.06);
   --side-hover-overlay:  rgba(255, 255, 255, 0.05);
-  --badge-bg:            rgba(255, 255, 255, 0.08);
+  --badge-bg:            rgba(255, 255, 255, 0.06);
   --backdrop:            rgba(0, 0, 0, 0.7);
   --close-filter:        invert(1) grayscale(1) brightness(1.5);
   --shadow-nav:          0 4px 30px rgba(0, 0, 0, 0.4);
@@ -75,6 +80,10 @@
 
 /* Light theme */
 [data-bs-theme="light"] {
+  --eyebrow:             #4f46e5;
+  --btn-bg:              #4f46e5;
+  --btn-bg-hover:        #4338ca;
+  --badge-blog-text:     #4338ca;
   --indigo-rgb:          79, 70, 229;
   --cyan-rgb:            14, 116, 144;
   --ai-rgb:              190, 24, 93;
@@ -433,7 +442,7 @@ body {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--eyebrow);
   margin-bottom: 0.5rem;
 }
 
@@ -808,13 +817,13 @@ body {
    BOOTSTRAP OVERRIDES
 ═══════════════════════════════════════════════════════ */
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
 }
 .btn-primary:hover,
 .btn-primary:focus {
-  background: var(--accent-light);
-  border-color: var(--accent-light);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
   box-shadow: 0 0 0 0.25rem var(--accent-glow);
 }
 
@@ -829,7 +838,7 @@ body {
   color: var(--on-accent);
 }
 
-[data-bs-theme="light"] .btn-outline-secondary {
+.btn-outline-secondary {
   --bs-btn-color: var(--text-secondary);
   --bs-btn-border-color: var(--text-secondary);
 }
@@ -877,7 +886,7 @@ a.blog-post-link:hover .blog-thumb {
 
 .badge-blog {
   background: var(--tint-indigo) !important;
-  color: var(--accent-light) !important;
+  color: var(--badge-blog-text) !important;
   font-size: 0.72rem;
 }
 
