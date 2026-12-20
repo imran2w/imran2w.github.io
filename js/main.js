@@ -203,18 +203,21 @@
   }
 })();
 
-/* ─── Blog: fetch posts from local JSON (swap for WP API later) ── */
+/* ─── Blog: fetch latest posts from the WordPress REST API ── */
 (function initBlog() {
   const grid = document.getElementById('blogGrid');
   if (!grid) return;
 
   const API_URL = 'https://blog.imran.link/wp-json/wp/v2/posts?_embed&per_page=3';
+  const BLOG_URL   = 'https://blog.imran.link/';
+  const TIMEOUT_MS = 8000;
 
   const viewAll = document.getElementById('blogViewAll');
 
-  // Render three skeleton placeholder cards while loading
+  // Render a status line and three skeleton placeholder cards while loading
   function renderSkeletons() {
-    grid.innerHTML = Array.from({ length: 3 }, () => `
+    grid.innerHTML = `
+      <div class="col-12 w-100 text-center text-secondary small" role="status">Loading articles…</div>` + Array.from({ length: 3 }, () => `
       <div class="col">
         <div class="card blog-card h-100">
           <div class="blog-skeleton blog-skeleton--thumb"></div>
@@ -230,10 +233,21 @@
       </div>`).join('');
   }
 
-  function stripHtml(html) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || '';
+  // Convert an API HTML string to plain text. DOMParser documents are inert:
+  // scripts and event handlers in the markup never run.
+  function toText(html) {
+    return new DOMParser().parseFromString(String(html), 'text/html').body.textContent.trim();
+  }
+
+  // Escape plain text for use in HTML content and quoted attributes
+  function esc(text) {
+    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return text.replace(/[&<>"']/g, ch => map[ch]);
+  }
+
+  // Allow http(s) URLs only
+  function safeUrl(url) {
+    return /^https?:\/\//i.test(url || '') ? esc(url) : '';
   }
 
   function formatDate(iso) {
@@ -243,12 +257,12 @@
   }
 
   function buildCard(post) {
-    const title   = post.title?.rendered || 'Untitled';
-    const link    = post.link || '#';
+    const title   = esc(toText(post.title?.rendered || '') || 'Untitled');
+    const link    = safeUrl(post.link) || BLOG_URL;
     const date    = formatDate(post.date);
-    const excerpt = stripHtml(post.excerpt?.rendered || '').slice(0, 115).trimEnd() + '\u2026';
-    const imgSrc  = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
-    const cat     = post._embedded?.['wp:term']?.[0]?.[0]?.name || 'Article';
+    const excerpt = esc(toText(post.excerpt?.rendered || '').slice(0, 115).trimEnd()) + '\u2026';
+    const imgSrc  = safeUrl(post._embedded?.['wp:featuredmedia']?.[0]?.source_url);
+    const cat     = esc(toText(post._embedded?.['wp:term']?.[0]?.[0]?.name || '') || 'Article');
 
     const imgHtml = imgSrc
       ? `<img src="${imgSrc}" class="card-img-top blog-thumb" alt="${title}" loading="lazy" />`
@@ -280,27 +294,31 @@
       </div>`;
   }
 
-  function renderError() {
+  // Shown when the request fails, times out or returns no posts
+  function renderFallback() {
     grid.innerHTML = `
-      <div class="col-12 text-center py-5 text-secondary">
-        <i class="bi bi-wifi-off fs-1 opacity-50 d-block mb-3"></i>
-        <p class="mb-0">Could not load posts.</p>
+      <div class="col-12 w-100 text-center py-5 text-secondary" role="status">
+        <i class="bi bi-journal-text fs-1 opacity-50 d-block mb-3" aria-hidden="true"></i>
+        <p class="mb-3">Articles can't be shown here right now.</p>
+        <a href="${BLOG_URL}" target="_blank" rel="noopener" class="btn btn-outline-secondary px-4">Read the blog →</a>
       </div>`;
+    if (viewAll) viewAll.classList.add('d-none'); // same destination, avoid a duplicate button
   }
 
   renderSkeletons();
 
-  fetch(API_URL)
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+  fetch(API_URL, { signal: controller.signal })
     .then(res => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
     })
     .then(posts => {
-      if (!Array.isArray(posts) || !posts.length) {
-        grid.innerHTML = '<div class="col-12 text-center text-secondary py-5">No posts found.</div>';
-        return;
-      }
+      if (!Array.isArray(posts) || !posts.length) throw new Error('No posts');
       grid.innerHTML = posts.map(buildCard).join('');
     })
-    .catch(() => renderError());
+    .catch(renderFallback)
+    .finally(() => clearTimeout(timer));
 })();
