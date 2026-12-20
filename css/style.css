@@ -600,7 +600,7 @@ h1, h2, .lead, .section-header p { text-wrap: balance; }
 .industry-icon--edu      { color: var(--accent-light); }
 .industry-icon--book     { color: var(--violet); }
 .industry-icon--pos      { color: var(--amber); }
-.industry-icon--booking  { color: var(--sky); }
+.industry-icon--sports   { color: var(--sky); }
 .industry-icon--ecom     { color: var(--pink); }
 .industry-icon--fintech  { color: var(--mint); }
 .industry-icon--mosque   { color: var(--green); }
