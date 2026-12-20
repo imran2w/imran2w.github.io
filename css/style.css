@@ -694,6 +694,18 @@ body {
   color: var(--text-secondary);
 }
 
+/* Phones and tablets: compact tags instead of one skill per line */
+@media (max-width: 1199.98px) {
+  .skill-list { flex-direction: row; flex-wrap: wrap; margin-bottom: 0; }
+  .skill-list li {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 1rem;
+    background: var(--surface-2);
+  }
+}
+
 .skill-dot {
   width: 6px;
   height: 6px;
