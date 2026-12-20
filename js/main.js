@@ -140,6 +140,42 @@
   });
 })();
 
+/* ─── Logo strip: slide unless reduced motion is requested ── */
+(function initLogoStrip() {
+  const strip = document.querySelector('.logo-strip');
+  const btn   = document.getElementById('logoStripToggle');
+  if (!strip || !btn) return;
+
+  const list   = strip.querySelector('.logo-strip__list');
+  const icon   = btn.querySelector('i');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let copy = null;
+
+  function update() {
+    const slide = !reduce.matches;
+    if (slide && !copy) {
+      // Second copy makes the loop seamless; hidden from screen readers
+      copy = list.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      list.after(copy);
+    } else if (!slide && copy) {
+      copy.remove();
+      copy = null;
+    }
+    strip.classList.toggle('is-sliding', slide);
+    btn.hidden = !slide;
+  }
+
+  btn.addEventListener('click', () => {
+    const paused = strip.classList.toggle('is-paused');
+    btn.setAttribute('aria-label', paused ? 'Play sliding logos' : 'Pause sliding logos');
+    icon.className = `bi ${paused ? 'bi-play-fill' : 'bi-pause-fill'}`;
+  });
+
+  reduce.addEventListener('change', update);
+  update();
+})();
+
 /* ─── Footer year ─────────────────────────────────── */
 (function setYear() {
   const el = document.getElementById('year');
