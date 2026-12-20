@@ -542,6 +542,25 @@ body {
 .category-icon--professional { background: var(--tint-sky);  color: var(--sky); }
 .category-icon--politics     { background: var(--tint-orange);  color: var(--orange); }
 
+/* ─── Industries (compact) ───────────────────────────── */
+.industry-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem;
+  background: var(--surface-3);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+}
+.industry-item .category-icon-wrap {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.industry-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
+.industry-desc  { font-size: 0.825rem; line-height: 1.5; color: var(--text-secondary); margin-bottom: 0; }
+
 .card-category .card-title {
   font-size: 1rem;
 }
