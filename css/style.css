@@ -730,8 +730,8 @@ h1, h2, .lead, .section-header p { text-wrap: balance; }
 ═══════════════════════════════════════════════════════ */
 .footer-section { border-top: 1px solid var(--surface-border); }
 
-/* ─── Contact info card ─────────────────────────────── */
-.contact-info-card {
+/* ─── Contact card ─────────────────────────────── */
+.contact-card {
   background: var(--surface-3);
   border: 1px solid var(--surface-border);
 }
@@ -751,12 +751,6 @@ h1, h2, .lead, .section-header p { text-wrap: balance; }
 }
 
 .contact-link { color: var(--text-strong); }
-
-/* ─── Email call to action ──────────────────────────── */
-.contact-cta {
-  background: var(--surface-3);
-  border: 1px solid var(--surface-border);
-}
 
 .social-link {
   width: 46px;
