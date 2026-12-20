@@ -153,6 +153,7 @@ h1, h2, .lead, .section-header p { text-wrap: balance; }
 
 /* Utility: extra vertical padding */
 .py-6 { padding-top: 5rem !important; padding-bottom: 5rem !important; }
+.pt-6 { padding-top: 5rem !important; }
 
 /* ─── Trust Bar ─────────────────────────────────────── */
 .trust-bar {
@@ -803,7 +804,11 @@ h1, h2, .lead, .section-header p { text-wrap: balance; }
    LOGO STRIP
    Still, wrapped list by default; main.js adds .is-sliding
 ═══════════════════════════════════════════════════════ */
-.logo-strip { border-top: 1px solid var(--surface-border); }
+.logo-strip {
+  background: var(--surface);
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+}
 .logo-strip__list {
   list-style: none;
   margin: 0;
@@ -846,6 +851,8 @@ h1, h2, .lead, .section-header p { text-wrap: balance; }
    FOOTER / CONTACT
 ═══════════════════════════════════════════════════════ */
 .footer-section { border-top: 1px solid var(--surface-border); }
+/* Keep the copyright line clear of the scroll-to-top button */
+@media (max-width: 1279.98px) { .footer-section { padding-bottom: 5rem !important; } }
 
 /* ─── Contact card ─────────────────────────────── */
 .contact-card {
@@ -1043,6 +1050,7 @@ a.blog-post-link:hover .blog-thumb {
 ═══════════════════════════════════════════════════════ */
 @media (max-width: 767.98px) {
   .py-6 { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+  .pt-6 { padding-top: 3.5rem !important; }
   .display-4 { font-size: 2rem; }
   .stat-number { font-size: 1.5rem; }
   .hero-stats .stat-item { flex: 0 0 calc(50% - 0.75rem); } /* 2 × 2 grid */
