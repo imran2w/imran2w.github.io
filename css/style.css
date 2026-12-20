@@ -604,17 +604,22 @@ h1, h2, .lead, .section-header p { text-wrap: balance; }
 .industry-icon--ecom     { color: var(--pink); }
 .industry-icon--fintech  { color: var(--mint); }
 .industry-icon--mosque   { color: var(--green); }
+.industry-icon--charity  { color: var(--red); }
+.industry-icon--gov      { color: var(--cyan); }
 .industry-icon--marriage { color: var(--rose); }
 .industry-icon--news     { color: var(--yellow); }
 
-/* Tablet and desktop: two even rows of five */
+/* Tablet: three rows of four. Large desktop: two rows of six */
 @media (min-width: 768px) {
-  .industry-strip { display: grid; grid-template-columns: repeat(5, auto); gap: 1.1rem 1rem; }
+  .industry-strip { display: grid; grid-template-columns: repeat(4, auto); gap: 1.1rem 1rem; }
   .industry-strip__item { font-size: 0.875rem; }
 }
 @media (min-width: 992px) {
   .industry-strip { column-gap: 3rem; }
   .industry-strip__item { font-size: 0.95rem; }
+}
+@media (min-width: 1200px) {
+  .industry-strip { grid-template-columns: repeat(6, auto); column-gap: 2rem; }
 }
 
 @media (max-width: 767.98px) {
