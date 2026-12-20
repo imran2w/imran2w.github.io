@@ -793,6 +793,7 @@ a.blog-post-link:hover .blog-thumb {
   .hero-section { min-height: 100svh; }
   .display-4 { font-size: 2rem; }
   .stat-number { font-size: 1.5rem; }
+  .hero-stats .stat-item { flex: 0 0 calc(50% - 0.75rem); } /* 2 × 2 grid */
 }
 
 @media (prefers-reduced-motion: reduce) {
