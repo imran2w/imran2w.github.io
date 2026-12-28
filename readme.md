@@ -29,11 +29,11 @@ I use AI-assisted development daily to move faster, while keeping architecture, 
 
 ## Featured Work
 
+- **[Priyo Shikkhaloy](https://play.google.com/store/apps/details?id=com.priyoshikkhaloy.android):** Bangladeshi job-preparation app with 140,000+ downloads on Google Play, where I'm the technical lead
 - **Mosque apps:** prayer times, adhan reminders, donations, announcements and in-mosque display screens for mosques across the UK and US, since 2017
 - **Restaurant management platform:** POS, table booking, online ordering, delivery, printing and Tap to Pay, used by UK restaurants since 2020
 - **Tap to Pay payments app:** turns an NFC-enabled phone into a card terminal using Stripe, with a web dashboard
 - **Booking platforms:** web and mobile apps for a UK equestrian centre and a fishing venue
-- **[Priyo Shikkhaloy](https://play.google.com/store/apps/details?id=com.priyoshikkhaloy.android):** Bangladeshi job-preparation app with 140,000+ downloads on Google Play, where I'm the technical lead
 - **Charity and NGO platforms:** membership, donations and mobile apps for organisations in the UK and Australia, and a government NGO registration portal in Bangladesh
 - **Healthcare management systems:** hospital, diagnostic centre and dental clinic software for the Bangladeshi market
 
