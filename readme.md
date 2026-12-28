@@ -19,7 +19,7 @@
 
 ## About
 
-I build mobile apps, web platforms and the servers they run on, end to end. In 10+ years of client work I've published 100+ mobile apps for businesses and communities around the world, with clients in the UK, US, Australia, the Netherlands, Pakistan and Bangladesh.
+I build mobile apps, web platforms and the servers they run on, end to end. In 10+ years of client work I've published 100+ mobile apps, with clients in the UK, US, Australia, the Netherlands, Pakistan and Bangladesh.
 
 I built my first mobile website in 2009 and released my first WordPress plugin in 2012. From 2016 to 2022 I ran a domain and hosting business, which is where my server and security experience comes from.
 
