@@ -155,51 +155,6 @@ h1, h2, .lead, .section-header p { text-wrap: balance; }
 .py-6 { padding-top: 5rem !important; padding-bottom: 5rem !important; }
 .pt-6 { padding-top: 5rem !important; }
 
-/* ─── Trust Bar ─────────────────────────────────────── */
-.trust-bar {
-  background-color: var(--surface-2);
-  border-top: 1px solid var(--surface-border);
-  border-bottom: 1px solid var(--surface-border);
-  padding: 0.875rem 0;
-}
-
-.trust-bar__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 1.5rem;
-}
-
-.trust-bar__item {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.trust-bar__item i {
-  color: var(--accent-light);
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
-.trust-bar__divider {
-  width: 1px;
-  height: 1.1rem;
-  background-color: var(--surface-border);
-}
-
-@media (max-width: 575.98px) {
-  .trust-bar__divider { display: none; }
-  .trust-bar__item { white-space: normal; text-align: center; }
-}
-
 /* ─── Scrollbar ──────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--surface); }
