@@ -71,8 +71,6 @@ Smart Automation, LLM API integrations, AI-assisted engineering, Prompt engineer
 ### Server and Infrastructure
 Linux server administration, infrastructure management, performance tuning, SSL/TLS, firewall configuration, web server hardening, DNS and email server management, backups and monitoring
 
-Currently exploring: Laravel
-
 ---
 
 ## Industries I've Built For
