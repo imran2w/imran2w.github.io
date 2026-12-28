@@ -1,0 +1,65 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two uploads at once; let the one in progress finish.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Must match the GitHub environment that holds the SFTP_* secrets/variables.
+    environment: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare files
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          rsync -a \
+            --exclude='.git*' \
+            --exclude='.DS_Store' \
+            --exclude='/[Rr][Ee][Aa][Dd][Mm][Ee].md' \
+            ./ "$RUNNER_TEMP/site/"
+
+      - name: Upload over SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PRIVATE_KEY: ${{ secrets.SFTP_PRIVATE_KEY }}
+          SFTP_REMOTE_PATH: ${{ vars.SFTP_REMOTE_PATH }}
+        run: |
+          for name in SFTP_HOST SFTP_USER SFTP_PRIVATE_KEY SFTP_REMOTE_PATH; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not set in the environment"
+              exit 1
+            fi
+          done
+
+          key="$RUNNER_TEMP/deploy_key"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$SFTP_PRIVATE_KEY" | tr -d '\r' > "$key")
+
+          # Batch mode stops with an error on the first command that fails.
+          # Files removed from the repo are not deleted from the server.
+          cd "$RUNNER_TEMP/site"
+          printf 'cd "%s"\nput -r .\n' "$SFTP_REMOTE_PATH" > "$RUNNER_TEMP/batch"
+          sftp -b "$RUNNER_TEMP/batch" \
+            -i "$key" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=accept-new \
+            -o ConnectTimeout=30 \
+            "$SFTP_USER@$SFTP_HOST"
